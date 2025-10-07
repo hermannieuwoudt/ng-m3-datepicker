@@ -7,6 +7,11 @@
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
+    "paths": {
+      "ng-m3-datepicker": [
+        "./dist/ng-m3-datepicker"
+      ]
+    },
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "isolatedModules": true,
@@ -22,5 +27,13 @@
     "typeCheckHostBindings": true,
     "strictTemplates": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/ng-m3-datepicker/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ng-m3-datepicker/tsconfig.spec.json"
+    }
+  ]
 }

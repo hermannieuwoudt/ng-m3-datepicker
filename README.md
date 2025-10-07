@@ -1,59 +1,42 @@
-# NgM3DatepickerWorkspace
+# ng-m3-datepicker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.1.
+A modern Material Design 3 Date Picker component for Angular.
 
-## Development server
+## 🚧 Work in Progress
 
-To start a local development server, run:
+This library is currently under development. The Material Design 3 datepicker implementation is coming soon!
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Installation
 
 ```bash
-ng generate component component-name
+npm install ng-m3-datepicker
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Usage
 
 ```bash
-ng generate --help
+import { NgM3DatepickerComponent } from 'ng-m3-datepicker';
+
+@Component({
+  standalone: true,
+  imports: [NgM3DatepickerComponent],
+  template: `<ng-m3-datepicker></ng-m3-datepicker>`
+})
+export class AppComponent {}
 ```
 
-## Building
+## Why this library?
 
-To build the project run:
+Google has launched the new Material Design 3 specifications for date pickers, but Angular Material hasn't updated yet. This library provides a standalone implementation following the latest M3 guidelines.
 
-```bash
-ng build
-```
+## Development
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+This project was generated with Angular CLI.
 
-## Running unit tests
+## License
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+MIT
 
-```bash
-ng test
-```
+## Author
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Herman Nieuwoudt

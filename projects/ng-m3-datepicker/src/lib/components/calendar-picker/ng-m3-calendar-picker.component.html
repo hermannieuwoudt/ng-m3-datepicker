@@ -1,0 +1,246 @@
+<div
+  #calendarRoot
+  class="l-date-picker-modal"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="headerTitle"
+  [ngStyle]="modalStyles()"
+  (click)="closeDropdowns(); $event.stopPropagation()"
+  (keydown)="onKeyDown($event)"
+>
+  <!-- Header -->
+  <div class="l-date-picker-header">
+    <h3 class="l-header-title" id="ng-m3-calendar-title">{{ headerTitle }}</h3>
+  </div>
+
+  <!-- Navigation -->
+  <div class="l-date-picker-navigation">
+    <!-- Month Navigation -->
+    <div class="l-nav-group">
+      <button
+        class="l-nav-button"
+        type="button"
+        aria-label="Previous month"
+        (click)="previousMonth()"
+      >
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+
+      <button
+        class="l-month-selector"
+        type="button"
+        [attr.aria-label]="'Choose month, currently ' + monthFullNames[currentMonth()]"
+        (click)="openDropdown('month'); $event.stopPropagation()"
+      >
+        <span>{{ monthNames[currentMonth()] }}</span>
+        <mat-icon class="l-dropdown-icon"> arrow_drop_down </mat-icon>
+      </button>
+
+      <button
+        class="l-nav-button"
+        type="button"
+        aria-label="Next month"
+        (click)="nextMonth()"
+      >
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+
+    <!-- Year Navigation -->
+    <div class="l-nav-group">
+      <button
+        class="l-nav-button"
+        type="button"
+        aria-label="Previous year"
+        (click)="previousYear()"
+      >
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+
+      <button
+        class="l-year-selector"
+        type="button"
+        [attr.aria-label]="'Choose year, currently ' + currentYear()"
+        (click)="openDropdown('year'); $event.stopPropagation()"
+      >
+        <span>{{ currentYear() }}</span>
+        <mat-icon class="l-dropdown-icon"> arrow_drop_down </mat-icon>
+      </button>
+
+      <button
+        class="l-nav-button"
+        type="button"
+        aria-label="Next year"
+        (click)="nextYear()"
+      >
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Unified Dropdown -->
+  @if (isDropdownOpen()) {
+    <div class="l-dropdown-options" (click)="$event.stopPropagation()">
+      <div class="l-date-picker-header">
+        <h3 class="l-header-title">{{ headerTitle }}</h3>
+      </div>
+      <!-- Toggle between Month and Year -->
+      <div class="l-dropdown-toggle">
+        <!-- Month Navigation -->
+        <div class="l-nav-group">
+          <button
+            class="l-toggle-button"
+            type="button"
+            (click)="setDropdownView('month'); $event.stopPropagation()"
+          >
+            <span>{{ monthNames[currentMonth()] }}</span>
+            <mat-icon
+              class="l-dropdown-icon"
+              [class.invisible]="dropdownView() !== 'month'"
+            >
+              arrow_drop_down
+            </mat-icon>
+          </button>
+        </div>
+        <div class="l-nav-group">
+          <button
+            class="l-toggle-button"
+            type="button"
+            (click)="setDropdownView('year'); $event.stopPropagation()"
+          >
+            <span>{{ currentYear() }}</span>
+            <mat-icon
+              class="l-dropdown-icon"
+              [class.invisible]="dropdownView() !== 'year'"
+            >
+              arrow_drop_down
+            </mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Month View -->
+      @if (dropdownView() === 'month') {
+        <div class="l-dropdown-scroll" role="listbox" aria-label="Choose month">
+          @for (month of monthFullNames; track $index) {
+            <div
+              class="l-dropdown-option"
+              role="option"
+              [attr.aria-selected]="$index === currentMonth()"
+              [class.selected]="$index === currentMonth()"
+              (click)="selectMonth($index)"
+            >
+              <mat-icon
+                class="l-check-icon"
+                [class.invisible]="$index !== currentMonth()"
+                aria-hidden="true"
+                >check</mat-icon
+              >
+              <span>{{ month }}</span>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Year View -->
+      @if (dropdownView() === 'year') {
+        <div class="l-dropdown-scroll" role="listbox" aria-label="Choose year">
+          @for (year of years; track year) {
+            <div
+              class="l-dropdown-option"
+              role="option"
+              [attr.aria-selected]="year === currentYear()"
+              [class.selected]="year === currentYear()"
+              (click)="selectYear(year)"
+            >
+              <mat-icon
+                class="l-check-icon"
+                [class.invisible]="year !== currentYear()"
+                aria-hidden="true"
+                >check</mat-icon
+              >
+              <span>{{ year }}</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Calendar -->
+  <div class="l-calendar">
+    <!-- Week days header -->
+    <div class="l-calendar-header" role="row">
+      @for (day of weekDays; track $index) {
+        <div
+          class="l-week-day"
+          role="columnheader"
+          [attr.aria-label]="dayFullNames[$index]"
+        >
+          <span aria-hidden="true">{{ day }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Calendar grid -->
+    <div
+      class="l-calendar-body"
+      role="grid"
+      aria-labelledby="ng-m3-calendar-title"
+    >
+      @for (week of calendarWeeks(); track $index) {
+        <div class="l-calendar-week" role="row">
+          @for (dayInfo of week; track dayInfo.date.getTime()) {
+            <button
+              class="l-calendar-day"
+              type="button"
+              role="gridcell"
+              [attr.data-date]="dataKey(dayInfo.date)"
+              [attr.aria-label]="dayAriaLabel(dayInfo.date)"
+              [attr.aria-selected]="dayInfo.isSelected"
+              [attr.aria-current]="dayInfo.isToday ? 'date' : null"
+              [attr.aria-disabled]="dayInfo.isDisabled ? true : null"
+              [attr.tabindex]="dayInfo.isFocused ? 0 : -1"
+              [class.l-other-month]="!dayInfo.isCurrentMonth"
+              [class.l-today]="dayInfo.isToday"
+              [class.l-selected]="dayInfo.isSelected"
+              [class.l-in-range]="dayInfo.isInRange"
+              [class.l-start-date]="dayInfo.isStartDate"
+              [class.l-end-date]="dayInfo.isEndDate"
+              [class.l-disabled]="dayInfo.isDisabled"
+              [disabled]="dayInfo.isDisabled"
+              (click)="onDateClick(dayInfo.date)"
+            >
+              {{ dayInfo.date.getDate() }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="l-date-picker-footer" [class.no-clear]="!showClear()">
+    @if (showClear()) {
+      <button
+        class="l-clear-button"
+        type="button"
+        [disabled]="!canConfirm"
+        (click)="onClear()"
+      >
+        Clear
+      </button>
+    }
+    <div class="l-footer-right">
+      <button class="l-cancel-button" type="button" (click)="onCancel()">Cancel</button>
+      <button
+        class="l-ok-button"
+        type="button"
+        [disabled]="!canConfirm"
+        (click)="onConfirm()"
+      >
+        OK
+      </button>
+    </div>
+  </div>
+</div>

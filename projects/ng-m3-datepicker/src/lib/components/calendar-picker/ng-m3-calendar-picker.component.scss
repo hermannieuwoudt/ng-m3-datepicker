@@ -1,0 +1,443 @@
+:host {
+  // Font
+  --ng-m3-font-family: system-ui, -apple-system, sans-serif;
+
+  // Calendar surface
+  --ng-m3-calendar-bg: #fff;
+  --ng-m3-calendar-border-color: #e5e7eb;
+  --ng-m3-calendar-border-width: 0px;
+  --ng-m3-calendar-border-radius: 12px;
+  --ng-m3-calendar-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  // Header
+  --ng-m3-header-title-color: #111827;
+
+  // Navigation
+  --ng-m3-nav-icon-color: #374151;
+  --ng-m3-nav-icon-hover-color: #111827;
+  --ng-m3-month-year-color: #111827;
+
+  // Calendar grid
+  --ng-m3-weekday-color: #6b7280;
+  --ng-m3-day-color: #374151;
+  --ng-m3-day-hover-bg: #f3f4f6;
+  --ng-m3-other-month-day-color: #d1d5db;
+  --ng-m3-selected-bg: #000;
+  --ng-m3-today-border-color: var(--ng-m3-selected-bg);
+  --ng-m3-selected-color: #fff;
+  --ng-m3-range-fill-color: rgba(0, 0, 0, 0.1);
+
+  // Month/year dropdown
+  --ng-m3-dropdown-bg: #fff;
+  --ng-m3-dropdown-option-color: #374151;
+  --ng-m3-dropdown-option-hover-bg: #f3f4f6;
+  --ng-m3-dropdown-selected-bg: #f3f4f6;
+  --ng-m3-dropdown-toggle-active-bg: #000;
+  --ng-m3-dropdown-toggle-active-color: #fff;
+  --ng-m3-dropdown-check-color: #000;
+
+  // Actions (Clear / Cancel / OK)
+  --ng-m3-actions-color: #000;
+  --ng-m3-actions-font-size: 14px;
+  --ng-m3-actions-font-weight: 600;
+}
+
+.l-date-picker-modal {
+  background: var(--ng-m3-calendar-bg);
+  border-radius: var(--ng-m3-calendar-border-radius);
+  border-width: var(--ng-m3-calendar-border-width);
+  border-style: solid;
+  border-color: var(--ng-m3-calendar-border-color);
+  box-shadow: var(--ng-m3-calendar-shadow);
+  width: 360px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ng-m3-font-family);
+  position: relative;
+  overflow: hidden;
+
+  max-width: calc(100vw - 32px);
+
+  @media (max-width: 400px) {
+    width: calc(100vw - 32px);
+  }
+
+  &,
+  *,
+  *::before,
+  *::after {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.l-date-picker-header {
+  display: flex;
+  height: 48px;
+  padding: 0 16px;
+  align-items: center;
+  gap: 32px;
+  align-self: stretch;
+
+  .l-header-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ng-m3-header-title-color);
+    text-align: left;
+  }
+}
+
+.l-date-picker-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 16px;
+
+  .l-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .l-nav-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ng-m3-nav-icon-color);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--ng-m3-nav-icon-hover-color);
+    }
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .l-month-selector,
+  .l-year-selector {
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ng-m3-month-year-color);
+    cursor: pointer;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    .l-dropdown-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      color: var(--ng-m3-month-year-color);
+      transition: transform 0.2s ease;
+    }
+  }
+}
+
+.l-dropdown-options {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--ng-m3-dropdown-bg);
+  border-radius: var(--ng-m3-calendar-border-radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1003;
+}
+
+.l-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 44px 0 48px;
+  gap: 24px;
+
+  .l-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .l-toggle-button {
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ng-m3-month-year-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    &.active {
+      background: var(--ng-m3-dropdown-toggle-active-bg);
+      color: var(--ng-m3-dropdown-toggle-active-color);
+      font-weight: 600;
+    }
+
+    .l-dropdown-icon {
+      &.invisible {
+        visibility: hidden;
+      }
+    }
+  }
+}
+
+.l-dropdown-scroll {
+  overflow-y: auto;
+  flex: 1;
+  flex-grow: 1;
+}
+
+.l-dropdown-option {
+  padding: 12px 16px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--ng-m3-dropdown-option-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  &:hover {
+    background: var(--ng-m3-dropdown-option-hover-bg);
+  }
+
+  &.selected {
+    background: var(--ng-m3-dropdown-selected-bg);
+  }
+
+  .l-check-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: var(--ng-m3-dropdown-check-color);
+    flex-shrink: 0;
+
+    &.invisible {
+      visibility: hidden;
+    }
+  }
+
+  span {
+    flex: 1;
+  }
+}
+
+.l-calendar {
+  padding: 0 12px 4px 12px;
+
+  .l-calendar-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 8px;
+
+    .l-week-day {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ng-m3-weekday-color);
+      padding: 8px 0;
+    }
+  }
+
+  .l-calendar-body {
+    display: flex;
+    flex-direction: column;
+
+    .l-calendar-week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    .l-calendar-day {
+      aspect-ratio: 1;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ng-m3-day-color);
+      font-family: inherit;
+      transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+      min-height: 32px;
+      position: relative;
+      isolation: isolate;
+
+      &:hover {
+        background: var(--ng-m3-day-hover-bg);
+      }
+
+      &.l-other-month {
+        color: var(--ng-m3-other-month-day-color);
+      }
+
+      &.l-today {
+        border: 1px solid var(--ng-m3-today-border-color);
+        border-radius: 100px;
+        font-weight: 600;
+      }
+
+      &.l-selected {
+        background: var(--ng-m3-selected-bg);
+        color: var(--ng-m3-selected-color);
+        font-weight: 600;
+        border-radius: 50%;
+      }
+
+      &.l-in-range {
+        background: var(--ng-m3-calendar-bg);
+        color: var(--ng-m3-day-color);
+        border-radius: 0;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: var(--ng-m3-range-fill-color);
+          z-index: 0;
+        }
+      }
+
+      &.l-start-date,
+      &.l-end-date {
+        color: var(--ng-m3-selected-color);
+        font-weight: 600;
+
+        &::before {
+          content: '';
+          position: absolute;
+          width: 44px;
+          height: 44px;
+          background: var(--ng-m3-selected-bg);
+          border-radius: 50%;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: -1;
+        }
+      }
+
+      &.l-start-date.l-in-range {
+        &::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          right: 0;
+          left: 50%;
+          background: var(--ng-m3-range-fill-color);
+          z-index: 0;
+        }
+      }
+
+      &.l-end-date.l-in-range {
+        &::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          right: 50%;
+          background: var(--ng-m3-range-fill-color);
+          z-index: 0;
+        }
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.38;
+      }
+
+      &:focus {
+        outline: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ng-m3-selected-bg);
+        outline-offset: -2px;
+        border-radius: 50%;
+      }
+    }
+  }
+}
+
+.l-date-picker-footer {
+  display: flex;
+  height: 48px;
+  padding: 0 16px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  align-self: stretch;
+
+  &.no-clear {
+    justify-content: flex-end;
+  }
+
+  .l-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .l-clear-button,
+  .l-cancel-button,
+  .l-ok-button {
+    border: none;
+    padding: 8px 16px;
+    font-size: var(--ng-m3-actions-font-size);
+    font-weight: var(--ng-m3-actions-font-weight);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: none;
+    color: var(--ng-m3-actions-color);
+
+    &:hover {
+      opacity: 0.4;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}

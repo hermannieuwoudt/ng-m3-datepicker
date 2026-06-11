@@ -1,0 +1,31 @@
+/*
+ * ng-m3-datepicker — required global styles
+ *
+ * This file only contains rules that must be global because they target
+ * Angular Material's internal dialog classes, which sit outside the
+ * component's view-encapsulated styles.
+ *
+ * All theming is done via the `theme` input on `<ng-m3-date-picker>`,
+ * which sets scoped CSS custom properties (--ng-m3-*) on the component host.
+ * You don't need to import this file unless you're using the calendar dialog.
+ */
+
+.calendar-picker-dialog .mat-mdc-dialog-container {
+  padding: 0;
+  border-radius: 12px;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.calendar-picker-dialog .mat-mdc-dialog-container .mat-mdc-dialog-surface {
+  padding: 0;
+  border-radius: 12px;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.calendar-picker-dialog *,
+.calendar-picker-dialog *::before,
+.calendar-picker-dialog *::after {
+  -webkit-tap-highlight-color: transparent;
+}

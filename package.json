@@ -5,7 +5,11 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:lib": "ng build ng-m3-datepicker",
     "watch": "ng build --watch --configuration development",
+    "watch:lib": "ng build ng-m3-datepicker --watch --configuration development",
+    "pack:lib": "npm run build:lib && cd dist/ng-m3-datepicker && npm pack",
+    "publish:lib": "npm run build:lib && cd dist/ng-m3-datepicker && npm publish",
     "test": "ng test"
   },
   "prettier": {
@@ -22,6 +26,7 @@
   },
   "private": true,
   "dependencies": {
+    "@angular/animations": "^20.3.3",
     "@angular/cdk": "^20.2.7",
     "@angular/common": "^20.2.0",
     "@angular/compiler": "^20.2.0",
@@ -31,7 +36,8 @@
     "@angular/platform-browser": "^20.2.0",
     "@angular/router": "^20.2.0",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.0"
   },
   "devDependencies": {
     "@angular/build": "^20.3.4",

@@ -1,0 +1,317 @@
+$bg: #f5f6f8;
+$card: #ffffff;
+$border: #e5e7eb;
+$border-strong: #d1d5db;
+$text: #111827;
+$text-soft: #6b7280;
+$text-mute: #9ca3af;
+$accent: #111827;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: $bg;
+}
+
+.demo-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+// Header ----------------------------------------------------------
+.page-header {
+  margin-bottom: 4px;
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $text;
+  }
+
+  .subtitle {
+    margin: 4px 0 0;
+    color: $text-soft;
+    font-size: 14px;
+  }
+}
+
+// Generic card ---------------------------------------------------
+.card,
+.preview-card,
+.accordion {
+  background: $card;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04);
+}
+
+.card-title,
+.stack-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $text-mute;
+}
+
+.card {
+  padding: 20px 24px 24px;
+
+  .card-title {
+    margin-bottom: 16px;
+  }
+}
+
+// Preview card ---------------------------------------------------
+.preview-card {
+  padding: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 24px;
+  align-items: center;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.preview-card-inner {
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      $bg,
+      $bg 8px,
+      #f7f8fa 8px,
+      #f7f8fa 16px
+    );
+  border-radius: 12px;
+  border: 1px dashed $border-strong;
+
+  &.full > * {
+    width: 100%;
+  }
+}
+
+.value-box {
+  background: $bg;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: $text;
+
+  .value-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+
+    .key {
+      font-weight: 600;
+      color: $text-soft;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .val {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      text-align: right;
+      color: $text;
+    }
+  }
+
+  .reset {
+    margin-top: 8px;
+    align-self: stretch;
+    background: $card;
+    border: 1px solid $border-strong;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: $text;
+
+    &:hover {
+      background: $bg;
+      border-color: $text;
+    }
+  }
+}
+
+// Theme accordion stack -----------------------------------------
+.theme-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .stack-title {
+    margin: 8px 0 0;
+    padding: 0 4px;
+  }
+}
+
+.accordion {
+  padding: 0;
+  overflow: hidden;
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: background 0.15s ease;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid $text-soft;
+      border-bottom: 2px solid $text-soft;
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background: $bg;
+    }
+
+    .acc-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: $text;
+    }
+
+    .acc-meta {
+      font-size: 12px;
+      color: $text-mute;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+  }
+
+  &[open] summary::after {
+    transform: rotate(-135deg);
+  }
+
+  .acc-body {
+    padding: 0 24px 24px;
+
+    h3 {
+      margin: 24px 0 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $text-soft;
+
+      &:first-of-type {
+        margin-top: 20px;
+      }
+    }
+  }
+}
+
+// Form controls -------------------------------------------------
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px 20px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-soft;
+
+    > span:first-child {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      color: $text;
+    }
+
+    input[type='text'],
+    input[type='number'],
+    select {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid $border-strong;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      color: $text;
+      background: $card;
+      transition: border-color 0.15s ease;
+
+      &:focus {
+        outline: none;
+        border-color: $text;
+      }
+    }
+
+    input[type='color'] {
+      width: 100%;
+      height: 34px;
+      padding: 2px;
+      border: 1px solid $border-strong;
+      border-radius: 8px;
+      background: $card;
+      cursor: pointer;
+
+      &::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+
+      &::-webkit-color-swatch {
+        border: none;
+        border-radius: 6px;
+      }
+    }
+
+    &.toggle {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+
+      > span:first-child {
+        order: 2;
+      }
+
+      input[type='checkbox'] {
+        order: 1;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: $text;
+        cursor: pointer;
+      }
+    }
+  }
+}

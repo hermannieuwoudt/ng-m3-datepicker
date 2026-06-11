@@ -1,8 +1,151 @@
-h2 {
-  color: #1976d2;
-  margin: 0 0 10px 0;
+:host {
+  // Font
+  --ng-m3-font-family: system-ui, -apple-system, sans-serif;
+
+  // Picker
+  --ng-m3-picker-bg: #fff;
+  --ng-m3-picker-bg-active: #fff;
+  --ng-m3-picker-bg-disabled: #f5f5f5;
+  --ng-m3-picker-color: #9ca3af;
+  --ng-m3-picker-color-active: #111827;
+  --ng-m3-picker-color-disabled: #d1d5db;
+  --ng-m3-picker-color-secondary: #6b7280;
+  --ng-m3-picker-border-color: #d1d5db;
+  --ng-m3-picker-border-color-active: #111827;
+  --ng-m3-picker-border-color-disabled: #e5e7eb;
+  --ng-m3-picker-border-width: 1px;
+  --ng-m3-picker-border-radius: 8px;
+  --ng-m3-picker-icon-color: #6b7280;
+  --ng-m3-picker-icon-color-active: #111827;
+  --ng-m3-picker-icon-color-disabled: #9ca3af;
+  --ng-m3-picker-icon-size: 20px;
+
+  // Heading
+  --ng-m3-heading-color: #6b7280;
+  --ng-m3-heading-color-filled: #111827;
+  --ng-m3-heading-color-disabled: #d1d5db;
+  --ng-m3-heading-font-size: 12px;
+  --ng-m3-heading-font-weight: 500;
+  --ng-m3-heading-bg: #fff;
+
+  // Supporting text
+  --ng-m3-supporting-text-color: #6b7280;
+  --ng-m3-supporting-text-font-size: 12px;
+  --ng-m3-supporting-text-font-weight: 400;
 }
-p {
-  margin: 0;
-  color: #666;
+
+.l-date-picker-wrapper {
+  position: relative;
+  display: inline-block;
+  font-family: var(--ng-m3-font-family);
+
+  &,
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+label {
+  font-size: var(--ng-m3-heading-font-size);
+  font-weight: var(--ng-m3-heading-font-weight);
+  font-family: var(--ng-m3-font-family);
+  color: var(--ng-m3-heading-color);
+  margin-top: 10px;
+  margin-bottom: 2px;
+  margin-left: 8px;
+  background: var(--ng-m3-heading-bg);
+  padding: 0 4px;
+  position: relative;
+  top: 10px;
+  left: 8px;
+  z-index: 1;
+  width: max-content;
+  transition: color 0.2s;
+
+  &.has-value {
+    color: var(--ng-m3-heading-color-filled);
+  }
+
+  &.disabled {
+    color: var(--ng-m3-heading-color-disabled);
+  }
+}
+
+.l-date-picker-button {
+  background: var(--ng-m3-picker-bg);
+  border-width: var(--ng-m3-picker-border-width);
+  border-style: solid;
+  border-color: var(--ng-m3-picker-border-color);
+  border-radius: var(--ng-m3-picker-border-radius);
+  padding: 0 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  white-space: nowrap;
+  font-family: var(--ng-m3-font-family);
+  color: var(--ng-m3-picker-color);
+  width: 100%;
+
+  &.l-date-picker-active {
+    background: var(--ng-m3-picker-bg-active);
+    color: var(--ng-m3-picker-color-active);
+    border-color: var(--ng-m3-picker-border-color-active);
+
+    mat-icon {
+      color: var(--ng-m3-picker-icon-color-active);
+    }
+
+    .l-date-picker-text {
+      color: var(--ng-m3-picker-color-active);
+    }
+
+    .l-date-picker-text-second {
+      color: var(--ng-m3-picker-color-active);
+    }
+  }
+
+  &:disabled {
+    background: var(--ng-m3-picker-bg-disabled);
+    color: var(--ng-m3-picker-color-disabled);
+    border-color: var(--ng-m3-picker-border-color-disabled);
+    cursor: not-allowed;
+
+    mat-icon {
+      color: var(--ng-m3-picker-icon-color-disabled);
+    }
+  }
+
+  mat-icon {
+    font-size: var(--ng-m3-picker-icon-size);
+    width: var(--ng-m3-picker-icon-size);
+    height: var(--ng-m3-picker-icon-size);
+    color: var(--ng-m3-picker-icon-color);
+    transition: color 0.2s ease;
+  }
+}
+
+.l-date-picker-text {
+  flex: 1;
+  text-align: left;
+}
+
+.l-date-picker-text-second {
+  flex: 1;
+  text-align: left;
+  font-weight: 500;
+  color: var(--ng-m3-picker-color-secondary);
+}
+
+.l-date-picker-supporting-text {
+  margin: 4px 16px 0;
+  font-size: var(--ng-m3-supporting-text-font-size);
+  font-weight: var(--ng-m3-supporting-text-font-weight);
+  font-family: var(--ng-m3-font-family);
+  color: var(--ng-m3-supporting-text-color);
+  line-height: 1.4;
 }

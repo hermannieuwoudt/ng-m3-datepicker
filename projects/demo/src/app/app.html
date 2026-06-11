@@ -1,0 +1,240 @@
+<div class="demo-page">
+  <header class="page-header">
+    <h1>ng-m3-datepicker</h1>
+    <p class="subtitle">Material Design 3 date picker for Angular — live playground</p>
+  </header>
+
+  <!-- Preview card -->
+  <section class="preview-card">
+    <div class="preview-card-inner" [class.full]="fullWidth()">
+      <ng-m3-date-picker
+        [mode]="mode()"
+        [heading]="heading()"
+        [placeholder]="placeholder()"
+        [placeholderSecond]="placeholderSecond()"
+        [readonly]="readonly()"
+        [required]="required()"
+        [height]="height()"
+        [width]="width() ?? undefined"
+        [fullWidth]="fullWidth()"
+        [iconPosition]="iconPosition()"
+        [align]="align()"
+        [showClear]="showClear()"
+        [dateFormat]="dateFormat()"
+        [supportingText]="supportingText()"
+        [minDate]="minDate()"
+        [maxDate]="maxDate()"
+        [isDateDisabled]="isDateDisabled()"
+        [fontSize]="fontSize()"
+        [fontWeight]="fontWeight()"
+        [theme]="theme()"
+        [startDate]="startDate()"
+        [endDate]="endDate()"
+        (datePickerChange)="onChange($event)"
+      />
+    </div>
+
+    <div class="value-box">
+      <div class="value-row"><span class="key">startDate</span><span class="val">{{ startDate() ?? '—' }}</span></div>
+      <div class="value-row"><span class="key">endDate</span><span class="val">{{ endDate() ?? '—' }}</span></div>
+      <button type="button" class="reset" (click)="reset()">Reset value</button>
+    </div>
+  </section>
+
+  <!-- Behavior + theme accordions -->
+  <div class="theme-stack">
+    <details class="accordion">
+      <summary>
+        <span class="acc-title">Behavior</span>
+        <span class="acc-meta">mode + sizing + toggles</span>
+      </summary>
+      <div class="acc-body">
+        <div class="controls-grid">
+      <label>
+        <span>mode</span>
+        <select [ngModel]="mode()" (ngModelChange)="mode.set($event)">
+          <option value="single">single</option>
+          <option value="range">range</option>
+        </select>
+      </label>
+      <label>
+        <span>align</span>
+        <select [ngModel]="align()" (ngModelChange)="align.set($event)">
+          <option value="start">start</option>
+          <option value="center">center</option>
+          <option value="end">end</option>
+        </select>
+      </label>
+      <label>
+        <span>heading</span>
+        <input type="text" [ngModel]="heading()" (ngModelChange)="heading.set($event)" />
+      </label>
+      <label>
+        <span>fontFamily</span>
+        <input type="text" [ngModel]="fontFamily()" (ngModelChange)="fontFamily.set($event)" />
+      </label>
+      <label>
+        <span>placeholder</span>
+        <input type="text" [ngModel]="placeholder()" (ngModelChange)="placeholder.set($event)" />
+      </label>
+      <label>
+        <span>placeholderSecond</span>
+        <input type="text" [ngModel]="placeholderSecond()" (ngModelChange)="placeholderSecond.set($event)" />
+      </label>
+      <label>
+        <span>dateFormat</span>
+        <input type="text" [ngModel]="dateFormat()" (ngModelChange)="dateFormat.set($event)" />
+      </label>
+      <label>
+        <span>supportingText</span>
+        <input type="text" [ngModel]="supportingText()" (ngModelChange)="supportingText.set($event)" placeholder="e.g. DD/MM/YYYY" />
+      </label>
+      <label>
+        <span>minDate</span>
+        <input type="date" [ngModel]="minDateStr()" (ngModelChange)="minDateStr.set($event)" />
+      </label>
+      <label>
+        <span>maxDate</span>
+        <input type="date" [ngModel]="maxDateStr()" (ngModelChange)="maxDateStr.set($event)" />
+      </label>
+      <label>
+        <span>isDateDisabled (preset)</span>
+        <select [ngModel]="disablePreset()" (ngModelChange)="disablePreset.set($event)">
+          <option value="none">none</option>
+          <option value="weekends">disable weekends</option>
+          <option value="past">disable past dates</option>
+          <option value="future">disable future dates</option>
+        </select>
+      </label>
+      <label>
+        <span>height (px)</span>
+        <input type="number" [ngModel]="height()" (ngModelChange)="height.set(+$event)" />
+      </label>
+      <label>
+        <span>width (px, blank = auto)</span>
+        <input
+          type="number"
+          [ngModel]="width()"
+          (ngModelChange)="width.set($event === '' || $event == null ? null : +$event)"
+        />
+      </label>
+      <label class="toggle">
+        <input type="checkbox" [ngModel]="fullWidth()" (ngModelChange)="fullWidth.set($event)" />
+        <span>fullWidth</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" [ngModel]="readonly()" (ngModelChange)="readonly.set($event)" />
+        <span>readonly</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" [ngModel]="required()" (ngModelChange)="required.set($event)" />
+        <span>required</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" [ngModel]="showClear()" (ngModelChange)="showClear.set($event)" />
+        <span>showClear</span>
+      </label>
+        </div>
+      </div>
+    </details>
+
+    <details class="accordion">
+      <summary>
+        <span class="acc-title">Date Picker (trigger button)</span>
+        <span class="acc-meta">picker + heading</span>
+      </summary>
+
+      <div class="acc-body">
+        <h3>picker</h3>
+        <div class="controls-grid">
+          <label><span>background</span><input type="color" [ngModel]="pickerBg()" (ngModelChange)="pickerBg.set($event)" /></label>
+          <label><span>backgroundActive</span><input type="color" [ngModel]="pickerBgActive()" (ngModelChange)="pickerBgActive.set($event)" /></label>
+          <label><span>borderColor</span><input type="color" [ngModel]="pickerBorderColor()" (ngModelChange)="pickerBorderColor.set($event)" /></label>
+          <label><span>borderColorActive</span><input type="color" [ngModel]="pickerBorderColorActive()" (ngModelChange)="pickerBorderColorActive.set($event)" /></label>
+          <label><span>borderWidth (px)</span><input type="number" min="0" [ngModel]="pickerBorderWidth()" (ngModelChange)="pickerBorderWidth.set(+$event)" /></label>
+          <label><span>borderRadius (px)</span><input type="number" min="0" [ngModel]="pickerBorderRadius()" (ngModelChange)="pickerBorderRadius.set(+$event)" /></label>
+        </div>
+
+        <h3>text</h3>
+        <div class="controls-grid">
+          <label><span>textColor</span><input type="color" [ngModel]="pickerColor()" (ngModelChange)="pickerColor.set($event)" /></label>
+          <label><span>textColorActive</span><input type="color" [ngModel]="pickerColorActive()" (ngModelChange)="pickerColorActive.set($event)" /></label>
+          <label><span>secondaryTextColor</span><input type="color" [ngModel]="pickerColorSecondary()" (ngModelChange)="pickerColorSecondary.set($event)" /></label>
+          <label><span>supportingTextColor</span><input type="color" [ngModel]="pickerSupportingTextColor()" (ngModelChange)="pickerSupportingTextColor.set($event)" /></label>
+          <label><span>fontSize (px)</span><input type="number" [ngModel]="fontSize()" (ngModelChange)="fontSize.set(+$event)" /></label>
+          <label><span>fontWeight</span><input type="number" step="100" [ngModel]="fontWeight()" (ngModelChange)="fontWeight.set(+$event)" /></label>
+        </div>
+
+        <h3>icon</h3>
+        <div class="controls-grid">
+          <label>
+            <span>iconPosition</span>
+            <select [ngModel]="iconPosition()" (ngModelChange)="iconPosition.set($event)">
+              <option value="left">left</option>
+              <option value="right">right</option>
+            </select>
+          </label>
+          <label><span>iconColor</span><input type="color" [ngModel]="pickerIconColor()" (ngModelChange)="pickerIconColor.set($event)" /></label>
+          <label><span>iconColorActive</span><input type="color" [ngModel]="pickerIconColorActive()" (ngModelChange)="pickerIconColorActive.set($event)" /></label>
+          <label><span>iconSize (px)</span><input type="number" min="0" [ngModel]="pickerIconSize()" (ngModelChange)="pickerIconSize.set(+$event)" /></label>
+        </div>
+
+        <h3>heading</h3>
+        <div class="controls-grid">
+          <label><span>color</span><input type="color" [ngModel]="headingColor()" (ngModelChange)="headingColor.set($event)" /></label>
+          <label><span>colorFilled</span><input type="color" [ngModel]="headingColorFilled()" (ngModelChange)="headingColorFilled.set($event)" /></label>
+          <label><span>fontSize (px)</span><input type="number" [ngModel]="headingFontSize()" (ngModelChange)="headingFontSize.set(+$event)" /></label>
+          <label><span>fontWeight</span><input type="number" step="100" [ngModel]="headingFontWeight()" (ngModelChange)="headingFontWeight.set(+$event)" /></label>
+        </div>
+      </div>
+    </details>
+
+    <details class="accordion">
+      <summary>
+        <span class="acc-title">Calendar (popup dialog)</span>
+        <span class="acc-meta">calendar + dropdown + actions</span>
+      </summary>
+
+      <div class="acc-body">
+        <h3>calendar</h3>
+        <div class="controls-grid">
+          <label><span>background</span><input type="color" [ngModel]="calendarBg()" (ngModelChange)="calendarBg.set($event)" /></label>
+          <label><span>borderColor</span><input type="color" [ngModel]="calendarBorderColor()" (ngModelChange)="calendarBorderColor.set($event)" /></label>
+          <label><span>borderWidth (px)</span><input type="number" min="0" [ngModel]="calendarBorderWidth()" (ngModelChange)="calendarBorderWidth.set(+$event)" /></label>
+          <label><span>borderRadius (px)</span><input type="number" min="0" [ngModel]="calendarBorderRadius()" (ngModelChange)="calendarBorderRadius.set(+$event)" /></label>
+          <label><span>headerTitleColor</span><input type="color" [ngModel]="headerTitleColor()" (ngModelChange)="headerTitleColor.set($event)" /></label>
+          <label><span>navIconColor</span><input type="color" [ngModel]="navIconColor()" (ngModelChange)="navIconColor.set($event)" /></label>
+          <label><span>navIconHoverColor</span><input type="color" [ngModel]="navIconHoverColor()" (ngModelChange)="navIconHoverColor.set($event)" /></label>
+          <label><span>monthYearColor</span><input type="color" [ngModel]="monthYearColor()" (ngModelChange)="monthYearColor.set($event)" /></label>
+          <label><span>weekdayColor</span><input type="color" [ngModel]="weekdayColor()" (ngModelChange)="weekdayColor.set($event)" /></label>
+          <label><span>dayColor</span><input type="color" [ngModel]="dayColor()" (ngModelChange)="dayColor.set($event)" /></label>
+          <label><span>dayHoverBackground</span><input type="color" [ngModel]="dayHoverBg()" (ngModelChange)="dayHoverBg.set($event)" /></label>
+          <label><span>otherMonthDayColor</span><input type="color" [ngModel]="otherMonthDayColor()" (ngModelChange)="otherMonthDayColor.set($event)" /></label>
+          <label><span>todayBorderColor</span><input type="color" [ngModel]="todayBorderColor()" (ngModelChange)="todayBorderColor.set($event)" /></label>
+          <label><span>selectedBackground</span><input type="color" [ngModel]="selectedBg()" (ngModelChange)="selectedBg.set($event)" /></label>
+          <label><span>selectedTextColor</span><input type="color" [ngModel]="selectedColor()" (ngModelChange)="selectedColor.set($event)" /></label>
+          <label><span>rangeFillColor (CSS)</span><input type="text" [ngModel]="rangeFillColor()" (ngModelChange)="rangeFillColor.set($event)" /></label>
+        </div>
+
+        <h3>dropdown (month / year)</h3>
+        <div class="controls-grid">
+          <label><span>background</span><input type="color" [ngModel]="dropdownBg()" (ngModelChange)="dropdownBg.set($event)" /></label>
+          <label><span>optionColor</span><input type="color" [ngModel]="dropdownOptionColor()" (ngModelChange)="dropdownOptionColor.set($event)" /></label>
+          <label><span>optionHoverBackground</span><input type="color" [ngModel]="dropdownOptionHoverBg()" (ngModelChange)="dropdownOptionHoverBg.set($event)" /></label>
+          <label><span>selectedBackground</span><input type="color" [ngModel]="dropdownSelectedBg()" (ngModelChange)="dropdownSelectedBg.set($event)" /></label>
+          <label><span>toggleActiveBackground</span><input type="color" [ngModel]="dropdownToggleActiveBg()" (ngModelChange)="dropdownToggleActiveBg.set($event)" /></label>
+          <label><span>toggleActiveColor</span><input type="color" [ngModel]="dropdownToggleActiveColor()" (ngModelChange)="dropdownToggleActiveColor.set($event)" /></label>
+          <label><span>checkIconColor</span><input type="color" [ngModel]="dropdownCheckColor()" (ngModelChange)="dropdownCheckColor.set($event)" /></label>
+        </div>
+
+        <h3>actions (Clear / Cancel / OK)</h3>
+        <div class="controls-grid">
+          <label><span>color</span><input type="color" [ngModel]="actionsColor()" (ngModelChange)="actionsColor.set($event)" /></label>
+          <label><span>fontSize (px)</span><input type="number" [ngModel]="actionsFontSize()" (ngModelChange)="actionsFontSize.set(+$event)" /></label>
+          <label><span>fontWeight</span><input type="number" step="100" [ngModel]="actionsFontWeight()" (ngModelChange)="actionsFontWeight.set(+$event)" /></label>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</div>

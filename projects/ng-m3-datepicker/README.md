@@ -62,6 +62,25 @@ export class DemoComponent {
 }
 ```
 
+## Controlled by design
+
+`<ng-m3-date-picker>` is a controlled component — it does not keep its own internal value. The button text reads from `[startDate]` (and `[endDate]` in range mode), and the user's selection is reported through `(datePickerChange)`. **You must bind both** for the picker to reflect what was chosen:
+
+```html
+<!-- ✅ Works: the binding flows back -->
+<ng-m3-date-picker
+  [startDate]="date()"
+  (datePickerChange)="date.set($event.startDate)"
+/>
+
+<!-- ❌ Broken: change fires but button stays empty -->
+<ng-m3-date-picker
+  (datePickerChange)="handleChange($event)"
+/>
+```
+
+If you're using reactive forms, `[formControl]` wires both directions automatically — see [Reactive forms](#reactive-forms) below.
+
 ## Range mode
 
 Set `mode="range"` and bind both `startDate` and `endDate`:
